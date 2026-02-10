@@ -1,0 +1,163 @@
+{
+  "info": {
+    "name": "Xpert Backend — API Local",
+    "description": "Colección para probar el backend en local. Requiere que el servidor esté levantado (ej. `npm run dev`).\n\n**Contrato**: ver `docs/API_CONTRACT.md`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5100" },
+    { "key": "apiPrefix", "value": "api" }
+  ],
+  "item": [
+    {
+      "name": "Gatos (Razas)",
+      "item": [
+        {
+          "name": "Listar todas las razas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/breeds",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPrefix}}", "breeds"]
+            },
+            "description": "GET /api/breeds — Lista todas las razas (TheCatAPI)."
+          }
+        },
+        {
+          "name": "Obtener raza por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/breeds/:breed_id",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPrefix}}", "breeds", ":breed_id"],
+              "variable": [
+                { "key": "breed_id", "value": "beng", "description": "ID de raza (ej. beng, abys)" }
+              ]
+            },
+            "description": "GET /api/breeds/:breed_id — Información de una raza específica."
+          }
+        },
+        {
+          "name": "Buscar razas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/breeds/search?q=sphynx",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPrefix}}", "breeds", "search"],
+              "query": [
+                { "key": "q", "value": "sphynx", "description": "Término de búsqueda (nombre de raza)" }
+              ]
+            },
+            "description": "GET /api/breeds/search — Búsqueda filtrada por parámetro q."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Imágenes",
+      "item": [
+        {
+          "name": "Imágenes por breed_id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/imagesbybreedid?breed_id=beng&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPrefix}}", "imagesbybreedid"],
+              "query": [
+                { "key": "breed_id", "value": "beng", "description": "ID de la raza" },
+                { "key": "limit", "value": "10", "description": "Cantidad de imágenes (opcional)" }
+              ]
+            },
+            "description": "GET /api/imagesbybreedid — Imágenes asociadas a un breed_id."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Registro (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"Secret123\",\n  \"name\": \"Test User\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPrefix}}", "register"]
+            },
+            "description": "POST /api/register — Registrar usuario (recomendado). Body JSON: email (requerido), password (requerido, min 6), name (opcional)."
+          }
+        },
+        {
+          "name": "Registro (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/register?email=test@example.com&password=Secret123&name=Test User",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPrefix}}", "register"],
+              "query": [
+                { "key": "email", "value": "test@example.com" },
+                { "key": "password", "value": "Secret123" },
+                { "key": "name", "value": "Test User", "disabled": false }
+              ]
+            },
+            "description": "GET /api/register — Alternativa con query params (compatible con contrato original)."
+          }
+        },
+        {
+          "name": "Login (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"Secret123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPrefix}}", "login"]
+            },
+            "description": "POST /api/login — Validar credenciales (recomendado). Body JSON: email y password (requeridos)."
+          }
+        },
+        {
+          "name": "Login (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{apiPrefix}}/login?email=test@example.com&password=Secret123",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPrefix}}", "login"],
+              "query": [
+                { "key": "email", "value": "test@example.com" },
+                { "key": "password", "value": "Secret123" }
+              ]
+            },
+            "description": "GET /api/login — Alternativa con query params (compatible con contrato original)."
+          }
+        }
+      ]
+    }
+  ]
+}
